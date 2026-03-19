@@ -1,66 +1,48 @@
 #include <iostream>
+#include <iomanip>
+#include <cmath> // Required for ceil()
 
 using namespace std;
 
-int main()
-{
-    int month, year, days;
+int main() {
+    double weight, distance, rate, totalCost;
 
-//Input
-    cout << "ENTER A MONTH (1-12): ";
-    cin >> month;
-    cout << "ENTER A YEAR: ";
-    cin >> year;
-
-//Input Validation
-    if (month < 1 || month > 12) {
-    cout << "Error: Invalid month. Pick a number between 1 and 12" << endl;
-    return 1; 
+    // 1. Input and Validation
+    cout << "Enter the weight of the package (kg): ";
+    cin >> weight;
+    if (weight <= 0 || weight > 20) {
+        cout << "Error: Weight must be greater than 0 and no more than 20 kg." << endl;
+        return 1;
     }
 
-// Number of Days Based on the Month
-    switch (month) {
-    case 1: //JAN
-    case 3: //MAR
-    case 5: //MAY
-    case 7: //JUL
-    case 8: //AUG
-    case 10: //OCT
-    case 12: //DEC
-        days = 31;
-        break;
-
-    case 4: //APR
-    case 6: //JUN
-    case 9: //SEP
-    case 11: //NOV
-        days = 30;
-        break;
-
-    case 2: //FEB (leap year code)
-        /*Leap Year Algorithm
-        1. If divisible by 100 it must be devisible by 400 too
-        2. Otherwise it has to be divisible by 4 */
-
-        if (year % 100 == 0) {
-            if (year % 400 == 0) {
-                days = 29;
-            }
-            else {
-                days = 28;
-            }
-        }
-        else if (year % 4 == 0) {
-            days = 29;
-        }
-        else {
-            days = 28;
-        }
-        break;
+    cout << "Enter the distance to be shipped (miles): ";
+    cin >> distance;
+    if (distance < 10 || distance > 3000) {
+        cout << "Error: Distance must be between 10 and 3000 miles." << endl;
+        return 1;
     }
-//Output
-    cout << days << " days" << endl;
+
+    // 2. Determine Rate based on Weight
+    if (weight <= 2) {
+        rate = 1.10;
+    }
+    else if (weight <= 6) {
+        rate = 2.20;
+    }
+    else if (weight <= 10) {
+        rate = 3.70;
+    }
+    else {
+        rate = 4.80;
+    }
+
+    // 3. Calculate Cost
+    // ceil(distance / 500.0) gives the number of 500-mile segments
+    totalCost = rate * ceil(distance / 500.0);
+
+    // 4. Output Result
+    cout << fixed << setprecision(2);
+    cout << "Shipping Charges: $" << totalCost << endl;
 
     return 0;
 }
-

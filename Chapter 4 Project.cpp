@@ -1,48 +1,77 @@
 #include <iostream>
 #include <iomanip>
-#include <cmath> // Required for ceil()
 
 using namespace std;
 
 int main() {
-    double weight, distance, rate, totalCost;
+    int choice;
+    const double PI = 3.14159;
 
-    // 1. Input and Validation
-    cout << "Enter the weight of the package (kg): ";
-    cin >> weight;
-    if (weight <= 0 || weight > 20) {
-        cout << "Error: Weight must be greater than 0 and no more than 20 kg." << endl;
-        return 1;
-    }
+    // Display the Menu
+    cout << "Geometry Calculator" << endl;
+    cout << "1. Calculate the Area of a Circle" << endl;
+    cout << "2. Calculate the Area of a Rectangle" << endl;
+    cout << "3. Calculate the Area of a Triangle" << endl;
+    cout << "4. Quit" << endl;
+    cout << "Enter your choice (1-4): ";
+    cin >> choice;
 
-    cout << "Enter the distance to be shipped (miles): ";
-    cin >> distance;
-    if (distance < 10 || distance > 3000) {
-        cout << "Error: Distance must be between 10 and 3000 miles." << endl;
-        return 1;
-    }
-
-    // 2. Determine Rate based on Weight
-    if (weight <= 2) {
-        rate = 1.10;
-    }
-    else if (weight <= 6) {
-        rate = 2.20;
-    }
-    else if (weight <= 10) {
-        rate = 3.70;
-    }
-    else {
-        rate = 4.80;
-    }
-
-    // 3. Calculate Cost
-    // ceil(distance / 500.0) gives the number of 500-mile segments
-    totalCost = rate * ceil(distance / 500.0);
-
-    // 4. Output Result
+    // Set formatting for decimal outputs
     cout << fixed << setprecision(2);
-    cout << "Shipping Charges: $" << totalCost << endl;
+
+    // Process Menu Selection
+    switch (choice) {
+    case 1: { // Circle
+        double radius;
+        cout << "Enter the radius of the circle: ";
+        cin >> radius;
+        if (radius < 0) {
+            cout << "Error: Radius cannot be negative." << endl;
+        }
+        else {
+            double area = PI * radius * radius;
+            cout << "The area of the circle is: " << area << endl;
+        }
+        break;
+    }
+    case 2: { // Rectangle
+        double length, width;
+        cout << "Enter the length of the rectangle: ";
+        cin >> length;
+        cout << "Enter the width of the rectangle: ";
+        cin >> width;
+        if (length < 0 || width < 0) {
+            cout << "Error: Length and width cannot be negative." << endl;
+        }
+        else {
+            double area = length * width;
+            cout << "The area of the rectangle is: " << area << endl;
+        }
+        break;
+    }
+    case 3: { // Triangle
+        double base, height;
+        cout << "Enter the base of the triangle: ";
+        cin >> base;
+        cout << "Enter the height of the triangle: ";
+        cin >> height;
+        if (base < 0 || height < 0) {
+            cout << "Error: Base and height cannot be negative." << endl;
+        }
+        else {
+            double area = base * height * 0.5;
+            cout << "The area of the triangle is: " << area << endl;
+        }
+        break;
+    }
+    case 4: // Quit
+        cout << "Program ending..." << endl;
+        break;
+
+    default: // Invalid Selection
+        cout << "Error: Invalid choice. Please enter a number between 1 and 4." << endl;
+        break;
+    }
 
     return 0;
 }
